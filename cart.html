@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <style>
-        /* ================= 1. 全域變數與重置 (加入動態字級系統) ================= */
+        /* ================= 1. 全域變數與重置 ================= */
         :root {
             --cptw-navy: #1B2B48;      
             --cptw-gold: #C5A059;      
@@ -36,7 +36,7 @@
         @media (max-width: 1024px) {
             :root {
                 --fz-10: 12px; --fz-11: 13px; --fz-12: 14px; --fz-13: 15px; 
-                --fz-14: 16px; --fz-15: 17px; --fz-16: 18px; --fz-18: 20px;
+                --fz-14: 16px; --fz-17: 17px; --fz-16: 18px; --fz-18: 20px;
                 --fz-20: 22px; --fz-22: 24px; --fz-24: 26px; --fz-26: 28px;
                 --fz-32: 30px; --fz-40: 36px;
             }
@@ -98,23 +98,21 @@
         .search-container-box { max-width: 1200px; margin: 0 auto; display: flex; gap: 12px; }
         .search-main-input { flex-grow: 1; padding: 14px 25px; border-radius: 30px; border: 1px solid var(--cptw-gold); font-size: var(--fz-14); outline: none; transition: box-shadow 0.3s; }
         .search-main-input:focus { box-shadow: 0 0 8px rgba(197,160,89,0.5); }
-        .btn-search-exec { background: var(--cptw-gold); color: var(--cptw-navy); border: none; padding: 0 45px; border-radius: 30px; font-weight: 700; font-size: var(--fz-15); cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .btn-search-exec { background: var(--gold); color: var(--navy); border: none; padding: 0 45px; border-radius: 30px; font-weight: 700; font-size: var(--fz-15); cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
         .btn-search-exec:hover { background: #b38f4b; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
 
-        /* ================= 4. Bento Grid (子頁面共用) ================= */
+        /* ================= 4. Bento Grid ================= */
         .bento-grid-premium { max-width: 1200px; width: 100%; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 25px; flex-grow: 1; align-content: flex-start;}
         .bento-card { background: var(--cptw-white); border-radius: 12px; border: 1px solid var(--cptw-border); padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.01); transition: transform 0.3s, box-shadow 0.3s; }
         .bento-card:hover { box-shadow: 0 6px 15px rgba(27,43,72,0.05); }
         .card-title-header { font-family: 'Noto Serif TC', serif; color: var(--cptw-navy); font-size: var(--fz-18); margin-bottom: 18px; display: flex; align-items: center; gap: 8px; border-bottom: 2px solid var(--cptw-border); padding-bottom: 10px; }
         .card-title-header i { color: var(--cptw-gold); }
 
-        /* 麵包屑導覽 */
         .breadcrumb { grid-column: span 12; font-size: var(--fz-13); color: var(--cptw-muted); margin-bottom: -15px; }
         .breadcrumb a { color: var(--cptw-navy); text-decoration: none; transition: color 0.2s; }
         .breadcrumb a:hover { color: var(--cptw-accent); }
 
         /* ================= 5. 【購物車專屬】CSS ================= */
-        /* 結帳進度條 */
         .checkout-steps { grid-column: span 12; display: flex; justify-content: center; align-items: center; margin-bottom: 10px; padding: 10px 0; }
         .step-item { display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; z-index: 1; width: 120px; }
         .step-circle { width: 40px; height: 40px; border-radius: 50%; background: var(--cptw-white); border: 2px solid var(--cptw-border); color: var(--cptw-muted); display: grid; place-items: center; font-size: var(--fz-16); font-weight: 700; transition: all 0.3s; }
@@ -123,16 +121,13 @@
         .step-item.active .step-text { color: var(--cptw-navy); }
         .step-line { flex-grow: 1; height: 2px; background: var(--cptw-border); max-width: 150px; margin: 0 10px; position: relative; top: -15px;}
         
-        /* 左側欄：明細、優惠券、付款配送 */
         .cart-items-col { grid-column: span 8; display: flex; flex-direction: column; gap: 20px; }
-        
-        /* 🔥 修復手機版 Header 跑版問題 */
         .cart-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-bottom: 2px solid var(--cptw-border); padding-bottom: 15px; font-size: var(--fz-15); font-weight: 700; color: var(--cptw-navy); }
         .cart-header-title-group { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
         .cart-weight-badge { font-size: var(--fz-12); color: var(--cptw-accent); font-weight: 700; background: #FFF9E6; padding: 4px 10px; border-radius: 4px; border: 1px dashed var(--cptw-gold); white-space: nowrap; margin: 0; }
         
         .cart-list { display: flex; flex-direction: column; }
-        .cart-item { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px dashed var(--cptw-border); align-items: center; transition: background 0.2s; }
+        .cart-item { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px dashed var(--cptw-border); align-items: center; transition: all 0.3s ease; }
         .cart-item:hover { background: #F8FAFC; border-radius: 8px;}
         .cart-item-img { width: 80px; height: 115px; object-fit: cover; border-radius: 4px; box-shadow: 2px 4px 8px rgba(0,0,0,0.1); flex-shrink: 0; }
         .cart-item-details { flex-grow: 1; display: flex; flex-direction: column; gap: 8px; }
@@ -155,12 +150,10 @@
         .item-price { font-size: var(--fz-16); font-weight: 700; color: var(--cptw-accent); font-family: 'Noto Serif TC', serif; }
         .item-original-price { font-size: var(--fz-12); color: var(--cptw-muted); text-decoration: line-through; }
         
-        /* 收藏與刪除按鈕 */
         .btn-icon-action { background: none; border: none; font-size: var(--fz-16); cursor: pointer; padding: 5px; transition: all 0.2s; color: var(--cptw-muted); }
         .btn-icon-action.wishlist:hover, .btn-icon-action.wishlist.active { color: #E74C3C; transform: scale(1.2); }
         .btn-icon-action.delete:hover { color: #E74C3C; transform: scale(1.2); }
 
-        /* 優惠券領取區塊 */
         .coupon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px; }
         .coupon-ticket { background: #FFF9E6; border: 1px dashed var(--cptw-gold); border-radius: 8px; padding: 15px; display: flex; justify-content: space-between; align-items: center; transition: transform 0.2s;}
         .coupon-ticket:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(197,160,89,0.15); }
@@ -170,31 +163,78 @@
         .btn-claim:hover, .btn-claim:focus-visible { background: var(--cptw-gold); outline: none;}
         .btn-claim.claimed { background: #EDF2F7; color: var(--cptw-muted); pointer-events: none; border: 1px solid var(--cptw-border);}
 
-        /* 重量限制提示與配送選擇 */
         .shipping-weight-notice { background: #FFF9E6; border-left: 4px solid var(--cptw-accent); padding: 12px 15px; font-size: var(--fz-13); color: var(--cptw-navy); font-weight: 500; border-radius: 4px; margin: 15px 0; line-height: 1.5; }
         
-        .checkout-options-section h5 { font-size: var(--fz-15); color: var(--cptw-navy); margin: 20px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--cptw-border);}
-        .selection-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; } 
+        /* 📌 配送與付款方式區塊高亮強化 */
+        .bento-card.checkout-options-section { 
+            border: 2px solid #E74C3C !important; 
+            box-shadow: 0 6px 18px rgba(231, 76, 60, 0.08);
+        }
+        .checkout-options-section .card-title-header {
+            font-size: var(--fz-22) !important;
+            color: #E74C3C !important;
+            border-bottom: 2px solid #E74C3C !important;
+            font-weight: 700;
+        }
+        .checkout-options-section .card-title-header i {
+            color: #E74C3C !important;
+        }
+        .checkout-options-section h5 { 
+            font-size: var(--fz-16) !important; 
+            color: #C0392B !important; 
+            margin: 25px 0 12px; 
+            padding-bottom: 8px; 
+            border-bottom: 1px solid var(--cptw-border);
+            font-weight: 700;
+        }
+        
+        .selection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; } 
         .selection-grid.pay-grid { grid-template-columns: repeat(3, 1fr); } 
         
-        .selection-card { border: 2px solid var(--cptw-border); border-radius: 8px; padding: 15px 10px; cursor: pointer; text-align: center; transition: all 0.2s; background: white; display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; overflow: hidden;}
-        .selection-card:hover { border-color: var(--cptw-gold); background: #F8FAFC;}
-        .selection-card.active { border-color: var(--cptw-navy); background: rgba(27,43,72,0.03); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .selection-card { border: 2px solid var(--cptw-border); border-radius: 8px; padding: 15px 10px; cursor: pointer; text-align: center; transition: all 0.2s; background: white; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; position: relative; overflow: hidden; min-height: 105px;}
+        .selection-card:hover { border-color: #E74C3C; background: #FFFBFB;}
+        .selection-card.active { border-color: #E74C3C; background: rgba(231, 76, 60, 0.03); box-shadow: 0 4px 10px rgba(231, 76, 60, 0.08); }
         .selection-card i { font-size: var(--fz-24); color: var(--cptw-navy); transition: transform 0.2s;}
-        .selection-card.active i { transform: scale(1.1); color: var(--cptw-accent);}
+        
+        .selection-card .brand-logo {
+            max-width: 80px;
+            max-height: 24px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.2s;
+        }
+        .selection-card.active i, .selection-card.active .brand-logo { transform: scale(1.1); }
+        .selection-card.active i { color: #E74C3C; }
+        
         .selection-card span { font-size: var(--fz-13); font-weight: 700; color: var(--cptw-text); line-height: 1.3;}
-        .selection-card .check-icon { position: absolute; top: 8px; right: 8px; color: var(--cptw-navy); font-size: var(--fz-14); opacity: 0; transform: scale(0.5); transition: all 0.2s;}
+        .selection-card .check-icon { position: absolute; top: 8px; right: 8px; color: #E74C3C; font-size: var(--fz-14); opacity: 0; transform: scale(0.5); transition: all 0.2s;}
         .selection-card.active .check-icon { opacity: 1; transform: scale(1);}
 
-        /* 加購區塊 (書籍 + 文創 5則) */
+        /* ================= 📌 修正：加價購專區完美自適應正方形不裁切設定 ================= */
         .addon-section { margin-top: 10px; background: #FFFDF7; border: 1px solid var(--cptw-gold); border-radius: 8px; padding: 25px; }
         .addon-category-title { font-size: var(--fz-16); color: var(--cptw-navy); font-weight: 700; margin: 0 0 15px; border-left: 4px solid var(--cptw-gold); padding-left: 10px; font-family: 'Noto Serif TC', serif;}
         
         .addon-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 25px; }
         .addon-card { display: flex; flex-direction: column; align-items: center; text-align: center; background: white; padding: 12px; border-radius: 8px; border: 1px solid var(--cptw-border); transition: all 0.3s; }
         .addon-card:hover { border-color: var(--cptw-gold); transform: translateY(-3px); box-shadow: 0 4px 10px rgba(197,160,89,0.15);}
-        .addon-card img { width: 100%; height: 110px; object-fit: cover; border-radius: 4px; margin-bottom: 8px; box-shadow: 2px 4px 8px rgba(0,0,0,0.08);}
-        .addon-card img.creative-type { object-fit: contain; background: #f1f5f9; padding: 5px; height: 100px;}
+        
+        /* 修正核心：正方比例 + 不裁切 + 背景白 + 隨網格自由縮放 */
+        .addon-card img { 
+            width: 100%; 
+            aspect-ratio: 1 / 1;       /* 強制設定為完美的 1:1 正方形 */
+            object-fit: contain;       /* 確保圖片不被裁切，完整等比例置中縮放 */
+            background-color: #ffffff; /* 確保底色完全為乾淨的白色 */
+            border-radius: 4px; 
+            margin-bottom: 8px; 
+            box-shadow: 2px 4px 8px rgba(0,0,0,0.04);
+            height: auto;              /* 移除原本的固定高度限制 */
+        }
+        .addon-card img.creative-type { 
+            background-color: #ffffff; /* 文創周邊底色同步修正為純白 */
+            padding: 5px;
+        }
+        
         .addon-info { display: flex; flex-direction: column; align-items: center; justify-content: space-between; flex-grow: 1; width: 100%;}
         .addon-title { font-size: var(--fz-12); font-weight: 700; color: var(--cptw-navy); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-decoration: none; transition: color 0.2s; margin-bottom: 5px; height: calc(var(--fz-12) * 1.5 * 2);}
         .addon-title:hover { color: var(--cptw-accent); }
@@ -202,9 +242,8 @@
         .btn-add-mini { background: white; border: 1px solid var(--cptw-accent); color: var(--cptw-accent); padding: 4px 12px; border-radius: 4px; font-size: var(--fz-11); cursor: pointer; transition: all 0.2s; font-weight: 700; width: 100%;}
         .btn-add-mini:hover { background: var(--cptw-accent); color: white; }
 
-        /* 右側：訂單摘要面板 (Sticky 置頂) */
+        /* 右側訂單摘要 */
         .checkout-summary-col { grid-column: span 4; display: flex; flex-direction: column; gap: 15px; position: sticky; top: 90px; height: fit-content; }
-        
         .free-shipping-notice { background: #E6F4EA; border: 1px solid var(--cptw-green); color: var(--cptw-green); padding: 12px; border-radius: 6px; font-size: var(--fz-13); font-weight: 700; text-align: center; transition: all 0.3s;}
         
         .summary-card { background: #F8FAFC; border: 1px solid var(--cptw-border); border-radius: 12px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
@@ -222,6 +261,18 @@
         .points-label { display: flex; align-items: center; gap: 8px; font-size: var(--fz-14); font-weight: 700; color: var(--cptw-navy); cursor: pointer; }
         .points-desc { font-size: var(--fz-12); color: var(--cptw-muted); margin-left: 24px; line-height: 1.5;}
         
+        #pointsInputArea {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        #pointsInputArea.open {
+            max-height: 80px;
+            opacity: 1;
+            margin-top: 10px;
+        }
+
         .summary-total { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--cptw-border); }
         .summary-total span { font-size: var(--fz-16); font-weight: 700; color: var(--cptw-navy); }
         .summary-total .total-price { font-size: var(--fz-32); font-weight: 700; color: var(--cptw-accent); font-family: 'Noto Serif TC', serif; line-height: 1; transition: color 0.3s;}
@@ -240,8 +291,7 @@
         .btn-express.linepay { background: #06C755; color: white; }
         .btn-express.applepay { background: #000000; color: white; }
 
-        /* 底部相關推薦區塊 (Cross-selling) */
-        .block-related { grid-column: span 12; background: linear-gradient(to right, var(--cptw-cream), #fff);}
+        .block-related { grid-column: span 12; background: linear-gradient(to right, var(--cptw-cream), #fff); }
         .related-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-top: 20px; }
         .related-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; background: white; padding: 15px; border-radius: 8px; border: 1px solid var(--cptw-border); transition: all 0.3s; text-decoration: none; color: inherit; }
         .related-card:hover { transform: translateY(-4px); box-shadow: 0 6px 12px rgba(197,160,89,0.15); border-color: var(--cptw-gold); }
@@ -275,7 +325,6 @@
             .bento-grid-premium { grid-template-columns: 1fr; padding: 0 15px; margin-top: 20px; gap: 20px; }
             .search-container-box { flex-direction: column; }
             
-            /* 購物車單欄化，解除 Sticky */
             .cart-items-col, .checkout-summary-col, .block-related { grid-column: span 12; }
             .checkout-summary-col { position: static; }
             .addon-grid { grid-template-columns: repeat(2, 1fr); }
@@ -283,13 +332,11 @@
             .coupon-grid { grid-template-columns: 1fr; }
             .related-grid { grid-template-columns: repeat(3, 1fr); }
             
-            /* 購物車項目重新排版 */
             .cart-item { flex-wrap: wrap; }
             .cart-item-details { width: calc(100% - 100px); }
             .cart-item-actions { width: 100%; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--cptw-border); }
             .item-price-block { text-align: left; }
             
-            /* 手機版導覽列 */
             .site-header { flex-direction: row; flex-wrap: wrap; justify-content: space-between; padding: 12px 15px; position: sticky; top: 0; z-index: 1001; align-items: center; }
             .site-header .brand img { height: 35px; }
             .header-actions { margin-left: auto; margin-right: 15px; }
@@ -336,7 +383,6 @@
 
     <a href="#main-content" class="skip-to-content">跳至主要內容</a>
 
-    <!-- 共用區：置頂導覽列 -->
     <header class="site-header">
         <a href="index.html" class="brand" aria-label="回到臺灣商務印書館首頁">
             <img src="https://cptw.com.tw/img/logo-b.png" alt="臺灣商務印書館 Logo">
@@ -414,17 +460,13 @@
         </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- ▼ 購物車與結帳專屬內容區 ▼ -->
-    <main id="main-content" class="bento-grid-premium" style="position: relative;">
+    <main id="main-content" class="bento-grid-premium">
         
-        <!-- 🔥 麵包屑導覽 -->
-        <div class="breadcrumb" style="grid-column: span 12; font-size: var(--fz-13); color: var(--cptw-muted); margin-bottom: -15px;">
-            <a href="index.html" style="color: var(--cptw-navy); text-decoration: none;">首頁</a> <i class="fa-solid fa-angle-right" style="margin: 0 5px; font-size: var(--fz-10);" aria-hidden="true"></i> 
+        <div class="breadcrumb">
+            <a href="index.html">首頁</a> <i class="fa-solid fa-angle-right" style="margin: 0 5px; font-size: var(--fz-10);" aria-hidden="true"></i> 
             <span style="color: var(--cptw-navy); font-weight: 700;">購物車與結帳</span>
         </div>
 
-        <!-- 結帳進度條 (Span 12) -->
         <div class="checkout-steps">
             <div class="step-item active">
                 <div class="step-circle"><i class="fa-solid fa-cart-shopping"></i></div>
@@ -442,22 +484,19 @@
             </div>
         </div>
 
-        <!-- 1. 左側：購物車清單、優惠券、付款配送 (Span 8) -->
         <div class="cart-items-col">
-            <!-- 購物明細 -->
             <section class="bento-card" style="padding: 20px 30px;">
                 <div class="cart-header">
                     <div class="cart-header-title-group">
-                        <span>購物車內容 (2件)</span>
-                        <span class="cart-weight-badge">📦 購物車總重量：1.64 公斤</span>
+                        <span id="cartCountTitle">購物車內容 (2件)</span>
+                        <span class="cart-weight-badge" id="cartWeightTitle">📦 購物車總重量：1.64 公斤</span>
                     </div>
                     <a href="index.html" style="color: var(--cptw-navy); font-weight: 500; text-decoration: none; white-space: nowrap; margin-top: 2px;"><i class="fa-solid fa-arrow-left-long"></i> 繼續購物</a>
                 </div>
                 
-                <div class="cart-list">
-                    <!-- 商品 1：實體書 -->
-                    <div class="cart-item">
-                        <img src="https://cptw.com.tw/upload/product/9789570533354/9789570533354_b1.jpg" alt="歷史的轉換期11 封面" class="cart-item-img">
+                <div class="cart-list" id="mainCartList">
+                    <div class="cart-item" data-price="790" data-weight="0.82" data-type="physical">
+                        <img src="https://d1i8d984en2aby.cloudfront.net/products/2023/5242/conversions/9789570534894-product_preview.webp" alt="歷史的轉換期11 封面" class="cart-item-img">
                         <div class="cart-item-details">
                             <span class="item-badge physical"><i class="fa-solid fa-book"></i> 實體紙本書</span>
                             <a href="product.html" class="cart-item-title">歷史的轉換期11：1919年．邁向現代的過渡</a>
@@ -466,27 +505,25 @@
                         </div>
                         <div class="cart-item-actions">
                             <div class="qty-selector">
-                                <button class="qty-btn" aria-label="減少數量"><i class="fa-solid fa-minus" style="font-size: var(--fz-10);"></i></button>
+                                <button class="qty-btn btn-qty-minus" aria-label="減少數量"><i class="fa-solid fa-minus" style="font-size: var(--fz-10);"></i></button>
                                 <input type="text" class="qty-input" value="2" aria-label="購買數量" readonly>
-                                <button class="qty-btn" aria-label="增加數量"><i class="fa-solid fa-plus" style="font-size: var(--fz-10);"></i></button>
+                                <button class="qty-btn btn-qty-plus" aria-label="增加數量"><i class="fa-solid fa-plus" style="font-size: var(--fz-10);"></i></button>
                             </div>
                             <div class="item-price-block">
-                                <div class="item-original-price">NT$ 1000</div>
+                                <div class="item-original-price">NT$ 1,000</div>
                                 <div class="item-price">NT$ 790</div>
                             </div>
                             <div style="display: flex; gap: 5px;">
-                                <!-- 🔥 會員愛心收藏按鈕 -->
                                 <button class="btn-icon-action wishlist" aria-label="加入收藏" title="加入收藏" onclick="this.querySelector('i').classList.toggle('fa-regular'); this.querySelector('i').classList.toggle('fa-solid'); this.classList.toggle('active');">
                                     <i class="fa-regular fa-heart"></i>
                                 </button>
-                                <button class="btn-icon-action delete" aria-label="移除商品" title="移除"><i class="fa-solid fa-trash-can"></i></button>
+                                <button class="btn-icon-action delete" aria-label="移除商品" title="移除" onclick="removeCartItem(this)"><i class="fa-solid fa-trash-can"></i></button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 商品 2：電子書 -->
-                    <div class="cart-item">
-                        <img src="https://cptw.com.tw/upload/product/9789570531374/9789570531374_b1.jpg" alt="三國志的世界 封面" class="cart-item-img">
+                    <div class="cart-item" data-price="280" data-weight="0.0" data-type="ebook">
+                        <img src="https://d1i8d984en2aby.cloudfront.net/products/cptw/2913/conversions/20180327135636_p2-product_preview.webp" alt="三國志的世界 封面" class="cart-item-img">
                         <div class="cart-item-details">
                             <span class="item-badge ebook"><i class="fa-solid fa-tablet-screen-button"></i> 雲端電子書</span>
                             <a href="product.html" class="cart-item-title">三國志的世界：東漢與三國時代 (EPUB)</a>
@@ -507,14 +544,13 @@
                                 <button class="btn-icon-action wishlist" aria-label="加入收藏" title="加入收藏" onclick="this.querySelector('i').classList.toggle('fa-regular'); this.querySelector('i').classList.toggle('fa-solid'); this.classList.toggle('active');">
                                     <i class="fa-regular fa-heart"></i>
                                 </button>
-                                <button class="btn-icon-action delete" aria-label="移除商品" title="移除"><i class="fa-solid fa-trash-can"></i></button>
+                                <button class="btn-icon-action delete" aria-label="移除商品" title="移除" onclick="removeCartItem(this)"><i class="fa-solid fa-trash-can"></i></button>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- 優惠券領取區塊 -->
             <section class="bento-card" style="padding: 20px 30px;">
                 <div class="card-title-header" style="border-bottom: 1px solid var(--cptw-border); padding-bottom: 10px; margin-bottom: 5px;">
                     <i class="fa-solid fa-ticket" style="color: var(--cptw-accent);"></i> 會員專屬優惠券 (一鍵領取)
@@ -525,7 +561,6 @@
                             <h5>$50 運費抵用券</h5>
                             <p>單筆滿 $800 即可抵用</p>
                         </div>
-                        <!-- 🔥 點擊觸發 JS 動態折抵 -->
                         <button class="btn-claim" onclick="claimCoupon(this, '運費抵用券', 50)">立即領取</button>
                     </div>
                     <div class="coupon-ticket">
@@ -533,40 +568,41 @@
                             <h5>歷史套書 9 折券</h5>
                             <p>限轉換期套書使用</p>
                         </div>
-                        <!-- 預設已被領取狀態 -->
                         <button class="btn-claim claimed">已領取</button>
                     </div>
                 </div>
             </section>
 
-            <!-- 選擇配送與付款方式 -->
             <section class="bento-card checkout-options-section" style="padding: 20px 30px;">
-                <div class="card-title-header" style="margin-bottom: 0;">
+                <div class="card-title-header">
                     <i class="fa-solid fa-truck-fast"></i> 選擇配送與付款方式
                 </div>
 
-                <h5><span style="color: var(--cptw-accent); margin-right: 5px;">1.</span>選擇配送方式</h5>
+                <h5><span style="color: #E74C3C; margin-right: 5px;">1.</span>選擇配送方式</h5>
                 
-                <!-- 🔥 重量限制提示 -->
                 <div class="shipping-weight-notice">
                     <i class="fa-solid fa-circle-info" style="color: var(--cptw-accent);"></i> 國內超商取貨重量限制：7-ELEVEN 10 公斤，全家/萊爾富 5 公斤。若購物車超過限制，請選擇「宅配到府」。
                 </div>
 
-                <!-- 配送選項擴充 4 欄 -->
-                <div class="selection-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="selection-grid">
                     <div class="selection-card active" data-group="shipping" onclick="selectOption(this, 'shipping')">
                         <i class="fa-solid fa-house"></i>
                         <span>宅配到府</span>
                         <i class="fa-solid fa-circle-check check-icon"></i>
                     </div>
                     <div class="selection-card" data-group="shipping" onclick="selectOption(this, 'shipping')">
-                        <i class="fa-solid fa-store"></i>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/40/7-eleven_logo.svg" alt="7-11 官方 LOGO" class="brand-logo">
                         <span>7-11 取貨</span>
                         <i class="fa-solid fa-circle-check check-icon"></i>
                     </div>
                     <div class="selection-card" data-group="shipping" onclick="selectOption(this, 'shipping')">
-                        <i class="fa-solid fa-store"></i>
-                        <span>全家/萊爾富</span>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/FamilyMart_Logo_%282016-%29.svg/1280px-FamilyMart_Logo_%282016-%29.svg.png" alt="全家 官方 LOGO" class="brand-logo">
+                        <span>全家取貨</span>
+                        <i class="fa-solid fa-circle-check check-icon"></i>
+                    </div>
+                    <div class="selection-card" data-group="shipping" onclick="selectOption(this, 'shipping')">
+                        <img src="https://upload.wikimedia.org/wikipedia/zh/thumb/5/54/Hi-Life.svg/500px-Hi-Life.svg.png" alt="萊爾富 官方 LOGO" class="brand-logo">
+                        <span>萊爾富取貨</span>
                         <i class="fa-solid fa-circle-check check-icon"></i>
                     </div>
                     <div class="selection-card" data-group="shipping" onclick="selectOption(this, 'shipping')">
@@ -576,8 +612,8 @@
                     </div>
                 </div>
 
-                <h5 style="margin-top: 25px;"><span style="color: var(--cptw-accent); margin-right: 5px;">2.</span>選擇付款方式</h5>
-                <div class="selection-grid pay-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <h5><span style="color: #E74C3C; margin-right: 5px;">2.</span>選擇付款方式</h5>
+                <div class="selection-grid pay-grid">
                     <div class="selection-card active" data-group="payment" onclick="selectOption(this, 'payment')">
                         <i class="fa-regular fa-credit-card"></i>
                         <span>信用卡 (VISA/JCB)</span>
@@ -596,7 +632,6 @@
                 </div>
             </section>
 
-            <!-- 🔥 分類加購區塊 (5欄設計) -->
             <section class="addon-section" aria-label="優惠加購專區">
                 <div class="card-title-header" style="border: none; padding: 0; margin-bottom: 0; font-size: var(--fz-16);">
                     <i class="fa-solid fa-tags" style="color: var(--cptw-accent);"></i> 結帳專屬優惠加購
@@ -605,7 +640,7 @@
                 <h5 class="addon-category-title">📚 書籍加價購</h5>
                 <div class="addon-grid">
                     <div class="addon-card">
-                        <img src="https://cptw.com.tw/upload/product/9789570538120/9789570538120_b1.jpg" alt="易經加購" class="book-type">
+                        <img src="https://d1i8d984en2aby.cloudfront.net/products/2026/8312/conversions/01KM2DHWDPR0VWAKSTKH1ZSH7F-product_preview.webp" alt="易經加購" class="book-type">
                         <div class="addon-info">
                             <a href="#" class="addon-title">易經導讀及譯註(精編)</a>
                             <span class="addon-price">+ NT$ 299</span>
@@ -613,7 +648,7 @@
                         </div>
                     </div>
                     <div class="addon-card">
-                        <img src="https://cptw.com.tw/upload/product/9789570538090/9789570538090_b1.jpg" alt="納粹心態加購" class="book-type">
+                        <img src="https://d1i8d984en2aby.cloudfront.net/products/2026/8337/conversions/01KM2GXRBFP11HKF50QH2XC97T-product_preview.webp" alt="納粹心態加購" class="book-type">
                         <div class="addon-info">
                             <a href="#" class="addon-title">納粹心態：12個警告</a>
                             <span class="addon-price">+ NT$ 399</span>
@@ -621,7 +656,7 @@
                         </div>
                     </div>
                     <div class="addon-card">
-                        <img src="https://cptw.com.tw/upload/product/9789570538076/9789570538076_b1.jpg" alt="朝鮮半島加購" class="book-type">
+                        <img src="https://d1i8d984en2aby.cloudfront.net/products/2026/8323/conversions/01KM2GJP6WY00NJCDRJ97RRD2G-product_preview.webp" alt="朝鮮半島加購" class="book-type">
                         <div class="addon-info">
                             <a href="#" class="addon-title">百年變局下朝鮮半島</a>
                             <span class="addon-price">+ NT$ 350</span>
@@ -629,15 +664,15 @@
                         </div>
                     </div>
                     <div class="addon-card">
-                        <img src="https://cptw.com.tw/upload/product/9789570516098/9789570516098_b1.jpg" alt="清史稿加購" class="book-type">
+                        <img src="https://d1i8d984en2aby.cloudfront.net/products/2026/8490/conversions/01KRMPMQASYT34WEEZXRNMTGYW-product_preview.webp" alt="下高棉人的困境" class="book-type">
                         <div class="addon-info">
-                            <a href="#" class="addon-title">清史稿校註(微瑕)</a>
+                            <a href="#" class="addon-title">下高棉人的困境</a>
                             <span class="addon-price">+ NT$ 899</span>
                             <button class="btn-add-mini"><i class="fa-solid fa-plus"></i> 加購</button>
                         </div>
                     </div>
                     <div class="addon-card">
-                        <img src="https://cptw.com.tw/upload/product/9789570538182/9789570538182_b1.jpg" alt="生肖龍加購" class="book-type">
+                        <img src="https://d1i8d984en2aby.cloudfront.net/products/2026/8387/conversions/01KPDDFJYYJAP4N8TAV31JJCX6-product_preview.webp" alt="生肖龍加購" class="book-type">
                         <div class="addon-info">
                             <a href="#" class="addon-title">生肖郵票：龍</a>
                             <span class="addon-price">+ NT$ 250</span>
@@ -649,41 +684,41 @@
                 <h5 class="addon-category-title" style="border-left-color: var(--cptw-accent);">🎨 文創周邊加價購</h5>
                 <div class="addon-grid">
                     <div class="addon-card">
-                        <img src="https://images.unsplash.com/photo-1590845947698-8924d7409b56?auto=format&fit=crop&w=200&q=80" alt="帆布袋" class="creative-type">
+                        <img src="https://d1i8d984en2aby.cloudfront.net/products/2024/8126/conversions/01KB4S1HYXWZ5MN877V40VEMZ2-product_preview.webp" alt="甲骨文感應扣鑰匙圈" class="creative-type">
                         <div class="addon-info">
-                            <a href="#" class="addon-title">商務百年紀念帆布袋</a>
+                            <a href="#" class="addon-title">甲骨文感應扣鑰匙圈</a>
                             <span class="addon-price">+ NT$ 199</span>
                             <button class="btn-add-mini"><i class="fa-solid fa-plus"></i> 加購</button>
                         </div>
                     </div>
                     <div class="addon-card">
-                        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=200&q=80" alt="書籤" class="creative-type">
+                        <img src="https://d1i8d984en2aby.cloudfront.net/products/2024/6602/conversions/4713006583533_2-product_preview.webp" alt="知識就是財富選品" class="creative-type">
                         <div class="addon-info">
-                            <a href="#" class="addon-title">閱讀金句金屬書籤</a>
+                            <a href="#" class="addon-title">知識就是財富選品</a>
                             <span class="addon-price">+ NT$ 99</span>
                             <button class="btn-add-mini"><i class="fa-solid fa-plus"></i> 加購</button>
                         </div>
                     </div>
                     <div class="addon-card">
-                        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=200&q=80" alt="筆記本" class="creative-type">
+                        <img src="https://d1i8d984en2aby.cloudfront.net/products/cptw/2901/conversions/20180307190939_p1-product_preview.webp" alt="未央歌紀念鋼筆" class="creative-type">
                         <div class="addon-info">
-                            <a href="#" class="addon-title">真皮經典手帳本</a>
+                            <a href="#" class="addon-title">未央歌紀念鋼筆</a>
                             <span class="addon-price">+ NT$ 450</span>
                             <button class="btn-add-mini"><i class="fa-solid fa-plus"></i> 加購</button>
                         </div>
                     </div>
                     <div class="addon-card">
-                        <img src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=200&q=80" alt="馬克杯" class="creative-type">
+                        <img src="https://d1i8d984en2aby.cloudfront.net/products/cptw/2911/conversions/20180308180329_p1-product_preview.webp" alt="1897/1947紀念限定帳本" class="creative-type">
                         <div class="addon-info">
-                            <a href="#" class="addon-title">書香白瓷馬克杯</a>
+                            <a href="#" class="addon-title">1897/1947紀念限定帳本</a>
                             <span class="addon-price">+ NT$ 250</span>
                             <button class="btn-add-mini"><i class="fa-solid fa-plus"></i> 加購</button>
                         </div>
                     </div>
                     <div class="addon-card">
-                        <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=200&q=80" alt="拆信刀" class="creative-type">
+                        <img src="https://d1i8d984en2aby.cloudfront.net/products/cptw/2371/conversions/20200410112526_p1-product_preview.webp" alt="國民日記" class="creative-type">
                         <div class="addon-info">
-                            <a href="#" class="addon-title">復古黃銅拆信刀</a>
+                            <a href="#" class="addon-title">國民日記</a>
                             <span class="addon-price">+ NT$ 150</span>
                             <button class="btn-add-mini"><i class="fa-solid fa-plus"></i> 加購</button>
                         </div>
@@ -692,10 +727,8 @@
             </section>
         </div>
 
-        <!-- 2. 右側：訂單摘要面板 (Span 4, 置頂效果) -->
         <div class="checkout-summary-col">
             
-            <!-- 🔥 免運提示框 (JS 動態計算) -->
             <div id="shippingNotice" class="free-shipping-notice">
                 🚚 再消費 <span style="color:var(--cptw-accent);">NT$ 130</span> 即可享免運優惠！
             </div>
@@ -703,20 +736,17 @@
             <section class="summary-card" aria-label="訂單摘要">
                 <div class="card-title-header" style="font-size: var(--fz-16); border-bottom-width: 1px;">訂單摘要</div>
                 
-                <!-- 明細計算 -->
                 <div class="summary-row">
-                    <span>商品小計 (3件)</span>
-                    <span>NT$ 1,070</span>
+                    <span>商品小計</span>
+                    <span id="summarySubtotal">NT$ 1,860</span>
                 </div>
                 <div class="summary-row highlight">
                     <span><i class="fa-solid fa-truck"></i> 運費 (滿1200免運)</span>
                     <span id="displayShippingFee">NT$ 65</span>
                 </div>
                 
-                <!-- 🔥 JS 動態長出的折扣明細容器 -->
                 <div id="discountDetailsArea" style="display: flex; flex-direction: column; gap: 8px;"></div>
                 
-                <!-- 優惠碼輸入 -->
                 <div style="margin-top: 20px; border-top: 1px dashed var(--cptw-border); padding-top: 20px;">
                     <label style="display: block; font-size: var(--fz-13); font-weight: 700; color: var(--cptw-navy); margin-bottom: 8px;">使用優惠代碼 / 推薦ID</label>
                     <div class="input-group">
@@ -725,7 +755,6 @@
                     </div>
                 </div>
 
-                <!-- 紅利點數折抵 -->
                 <div class="points-toggle" style="margin-top: 15px; border-top: 1px dashed var(--cptw-border); border-bottom: none; border-left: none; border-right: none; padding: 20px 0 0 0; border-radius: 0;">
                     <label class="points-label">
                         <input type="checkbox" id="usePointsCheckbox" style="accent-color: var(--cptw-navy); width: 16px; height: 16px;">
@@ -733,30 +762,26 @@
                     </label>
                     <div class="points-desc">
                         您目前有 <strong style="color:var(--cptw-accent);">120 點</strong><br>
-                        <span style="color: var(--cptw-navy); font-weight: 500;">(本筆訂單最高可折抵 <span id="maxPointsDisplay">535</span> 點)</span>
+                        <span style="color: var(--cptw-navy); font-weight: 500;">(本筆訂單最高可折抵 <span id="maxPointsDisplay">500</span> 點)</span>
                     </div>
-                    <!-- 隱藏的輸入框，勾選後顯示 -->
-                    <div id="pointsInputArea" style="display: none; margin-top: 10px;">
+                    <div id="pointsInputArea">
                         <div class="input-group" style="margin-bottom: 0;">
-                            <input type="number" max="120" placeholder="輸入折抵點數" aria-label="輸入折抵點數">
-                            <button type="button" aria-label="確認折抵">折抵</button>
+                            <input type="number" id="pointsInputField" max="120" min="0" placeholder="輸入折抵點數" aria-label="輸入折抵點數">
+                            <button type="button" id="btnApplyPoints" aria-label="確認折抵">折抵</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 總計 -->
                 <div class="summary-total">
                     <span>結帳總金額</span>
-                    <span class="total-price" id="summaryTotal">NT$ 1,135</span>
+                    <span class="total-price" id="summaryTotal">NT$ 1,925</span>
                 </div>
                 <p style="text-align: right; font-size: var(--fz-11); color: var(--cptw-muted); margin-top: 5px;">本筆訂單可累積 <strong style="color:var(--cptw-navy);">5 點</strong> 紅利</p>
 
-                <!-- 結帳大按鈕 -->
                 <button class="btn-checkout" onclick="alert('導向安全付款頁面')" aria-label="前往填寫資料頁面">
                     前往填寫資料 <i class="fa-solid fa-arrow-right"></i>
                 </button>
                 
-                <!-- 快速結帳通道 -->
                 <div class="express-checkout">
                     <div class="express-divider">或使用快速結帳</div>
                     <button class="btn-express linepay" aria-label="使用 LINE Pay 快速結帳">
@@ -774,11 +799,7 @@
         </div>
 
     </main>
-    <!-- ========================================== -->
-    <!-- ▲ 購物車專屬內容結束 ▲ -->
-    <!-- ========================================== -->
 
-    <!-- 共用區：頁腳 -->
     <footer class="site-footer">
         <div class="footer-container">
             <div class="footer-col">
@@ -821,13 +842,11 @@
         </div>
     </footer>
 
-    <!-- 浮動控制面板 -->
     <div class="floating-action-group">
         <button id="textZoomBtn" class="text-zoom-btn" aria-label="切換大字體">大字</button>
         <button id="backToTop" class="back-to-top" aria-label="回到最上方"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
     </div>
 
-    <!-- 核心互動 JavaScript -->
     <script>
         // 大字模式切換
         const textZoomBtn = document.getElementById('textZoomBtn');
@@ -877,18 +896,47 @@
         }
 
         // ================= 專屬腳本：購物車即時計算與互動 =================
-        
-        let cartSubtotal = 1070; // 模擬商品小計 (790 + 280)
         let shippingFee = 65;   
         let freeShippingThreshold = 1200; 
         let couponDiscount = 0; 
+        let pointDiscount = 0;
+
+        function calculateCartValues() {
+            let totalSubtotal = 0;
+            let totalWeight = 0;
+            let itemCount = 0;
+
+            document.querySelectorAll('.cart-item').forEach(item => {
+                const qtyInput = item.querySelector('.qty-input');
+                const qty = parseInt(qtyInput.value) || 0;
+                const price = parseFloat(item.getAttribute('data-price')) || 0;
+                const weight = parseFloat(item.getAttribute('data-weight')) || 0;
+
+                totalSubtotal += qty * price;
+                totalWeight += qty * weight;
+                itemCount += qty;
+            });
+
+            document.getElementById('cartCountTitle').innerText = `購物車內容 (${itemCount}件)`;
+            document.getElementById('cartWeightTitle').innerText = `📦 購物車總重量：${totalWeight.toFixed(2)} 公斤`;
+            document.getElementById('summarySubtotal').innerText = `NT$ ${totalSubtotal.toLocaleString()}`;
+
+            return totalSubtotal;
+        }
 
         function updateCartSummary() {
-            // 1. 更新免運進度提示
-            const shippingDiff = freeShippingThreshold - cartSubtotal;
+            const currentSubtotal = calculateCartValues();
+            const shippingDiff = freeShippingThreshold - currentSubtotal;
             const shippingNotice = document.getElementById('shippingNotice');
-            if (shippingDiff > 0) {
-                shippingNotice.innerHTML = `🚚 再消費 <span style="color:var(--cptw-accent);">NT$ ${shippingDiff}</span> 即可享免運優惠！`;
+            
+            if (currentSubtotal === 0) {
+                shippingNotice.innerHTML = `🛒 購物車目前是空的喔！`;
+                shippingNotice.style.backgroundColor = '#F1F5F9';
+                shippingNotice.style.borderColor = '#CBD5E1';
+                shippingNotice.style.color = '#64748B';
+                shippingFee = 0;
+            } else if (shippingDiff > 0) {
+                shippingNotice.innerHTML = `🚚 再消費 <span style="color:var(--cptw-accent);">NT$ ${shippingDiff.toLocaleString()}</span> 即可享免運優惠！`;
                 shippingNotice.style.backgroundColor = '#FFF9E6';
                 shippingNotice.style.borderColor = 'var(--cptw-accent)';
                 shippingNotice.style.color = 'var(--cptw-navy)';
@@ -900,41 +948,73 @@
                 shippingNotice.style.color = 'var(--cptw-green)';
                 shippingFee = 0;
             }
-            document.getElementById('displayShippingFee').innerText = shippingFee === 0 ? '免運費' : `NT$ ${shippingFee}`;
+            document.getElementById('displayShippingFee').innerText = shippingFee === 0 ? (currentSubtotal === 0 ? 'NT$ 0' : '免運費') : `NT$ ${shippingFee}`;
 
-            // 2. 計算結帳總金額
-            const finalTotal = cartSubtotal + shippingFee - couponDiscount;
-            document.getElementById('summaryTotal').innerText = `NT$ ${finalTotal}`;
+            let finalTotal = currentSubtotal + shippingFee - couponDiscount - pointDiscount;
+            if (finalTotal < 0) finalTotal = 0;
+            document.getElementById('summaryTotal').innerText = `NT$ ${finalTotal.toLocaleString()}`;
 
-            // 3. 計算紅利最高折抵上限 (結帳金額的 50%)
-            const maxPointsLimit = Math.floor(finalTotal * 0.5);
-            document.getElementById('maxPointsDisplay').innerText = maxPointsLimit;
+            const maxPointsLimit = Math.floor((currentSubtotal + shippingFee - couponDiscount) * 0.5);
+            document.getElementById('maxPointsDisplay').innerText = maxPointsLimit > 0 ? maxPointsLimit : 0;
         }
 
-        // 🔥 點擊領取優惠券並自動加入明細列
+        function bindQuantityEvents() {
+            document.querySelectorAll('.cart-list .cart-item').forEach(item => {
+                const minusBtn = item.querySelector('.btn-qty-minus');
+                const plusBtn = item.querySelector('.btn-qty-plus');
+                const qtyInput = item.querySelector('.qty-input');
+
+                if (minusBtn && !minusBtn.dataset.bound) {
+                    minusBtn.dataset.bound = "true";
+                    minusBtn.addEventListener('click', () => {
+                        let currentVal = parseInt(qtyInput.value) || 1;
+                        if (currentVal > 1) {
+                            qtyInput.value = currentVal - 1;
+                            updateCartSummary();
+                        }
+                    });
+                }
+
+                if (plusBtn && !plusBtn.dataset.bound) {
+                    plusBtn.dataset.bound = "true";
+                    plusBtn.addEventListener('click', () => {
+                        let currentVal = parseInt(qtyInput.value) || 1;
+                        qtyInput.value = currentVal + 1;
+                        updateCartSummary();
+                    });
+                }
+            });
+        }
+
+        function removeCartItem(btn) {
+            const cartItem = btn.closest('.cart-item');
+            if (cartItem) {
+                cartItem.style.opacity = '0';
+                cartItem.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    cartItem.remove();
+                    updateCartSummary();
+                }, 300);
+            }
+        }
+
         function claimCoupon(btn, couponName, amount) {
             if(btn.classList.contains('claimed')) return;
             
-            // 改變按鈕狀態
             btn.innerHTML = '已套用';
             btn.classList.add('claimed');
-            
-            // 累加折扣金額
             couponDiscount += amount; 
             
-            // 動態新增 HTML 折抵明細行
             const discountArea = document.getElementById('discountDetailsArea');
             const row = document.createElement('div');
             row.className = 'summary-row deduct';
             row.innerHTML = `<span><i class="fa-solid fa-ticket"></i> ${couponName}</span><span>-NT$ ${amount}</span>`;
             
-            // 加入平滑顯示動畫
             row.style.opacity = '0';
             row.style.transform = 'translateX(10px)';
             row.style.transition = 'all 0.3s ease';
             discountArea.appendChild(row);
             
-            // 觸發重算總金額
             updateCartSummary();
             
             setTimeout(() => { 
@@ -943,35 +1023,72 @@
             }, 10);
         }
 
-        // 點擊「使用紅利點數」展開輸入框
         const usePointsCheckbox = document.getElementById('usePointsCheckbox');
         const pointsInputArea = document.getElementById('pointsInputArea');
         if (usePointsCheckbox && pointsInputArea) {
             usePointsCheckbox.addEventListener('change', function() {
                 if (this.checked) {
                     pointsInputArea.style.display = 'block';
-                    pointsInputArea.style.opacity = '0';
-                    setTimeout(() => {
-                        pointsInputArea.style.transition = 'opacity 0.3s ease';
-                        pointsInputArea.style.opacity = '1';
-                    }, 10);
+                    setTimeout(() => pointsInputArea.classList.add('open'), 10);
                 } else {
-                    pointsInputArea.style.display = 'none';
+                    pointsInputArea.classList.remove('open');
+                    setTimeout(() => pointsInputArea.style.display = 'none', 300);
+                    pointDiscount = 0;
+                    document.getElementById('pointsInputField').value = '';
+                    const existPointRow = document.getElementById('pointDiscountRow');
+                    if(existPointRow) existPointRow.remove();
+                    updateCartSummary();
                 }
             });
         }
 
-        // 付款方式卡片單選邏輯 (Radio Button 模擬)
+        const btnApplyPoints = document.getElementById('btnApplyPoints');
+        if (btnApplyPoints) {
+            btnApplyPoints.addEventListener('click', () => {
+                const inputField = document.getElementById('pointsInputField');
+                const enteredPoints = parseInt(inputField.value) || 0;
+                const maxLimit = parseInt(document.getElementById('maxPointsDisplay').innerText) || 0;
+                
+                if (enteredPoints < 0) {
+                    alert('點數不能為負數！');
+                    return;
+                }
+                if (enteredPoints > 120) {
+                    alert('您的紅利點數餘額不足！（目前剩餘 120 點）');
+                    return;
+                }
+                if (enteredPoints > maxLimit) {
+                    alert(`本筆訂單最高僅能折抵 ${maxLimit} 點！`);
+                    return;
+                }
+
+                pointDiscount = enteredPoints;
+                const existPointRow = document.getElementById('pointDiscountRow');
+                if(existPointRow) existPointRow.remove();
+
+                if (pointDiscount > 0) {
+                    const discountArea = document.getElementById('discountDetailsArea');
+                    const row = document.createElement('div');
+                    row.className = 'summary-row deduct';
+                    row.id = 'pointDiscountRow';
+                    row.innerHTML = `<span><i class="fa-solid fa-coins"></i> 紅利點數折抵</span><span>-NT$ ${pointDiscount}</span>`;
+                    discountArea.appendChild(row);
+                }
+                
+                updateCartSummary();
+            });
+        }
+
         function selectOption(element, groupName) {
             const siblings = document.querySelectorAll(`.selection-card[data-group="${groupName}"]`);
             siblings.forEach(el => { el.classList.remove('active'); });
             element.classList.add('active');
         }
 
-        // 初始化執行一次計算
-        window.onload = () => {
+        window.addEventListener('DOMContentLoaded', () => {
+            bindQuantityEvents();
             updateCartSummary();
-        };
+        });
     </script>
 </body>
 </html>
